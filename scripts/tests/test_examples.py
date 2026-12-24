@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import sys
+from copy import deepcopy
 from pathlib import Path
 from textwrap import dedent
 
@@ -72,6 +73,32 @@ def validate(xml_file: Path, schema: Path) -> None:
 )
 def test_example_file_validates(xml_file: Path) -> None:
     validate(xml_file, SCHEMA)
+
+
+def test_nacelle_selection_rejects_multiple_alternatives(tmp_path: Path) -> None:
+    tree = etree.parse(str(EXAMPLES / "nacelleVariants.xml"))
+    selection = tree.find(".//engine[@uID='referenceMultiPosition']/nacelleSelection")
+    polar = tree.find(".//engine[@uID='inlinePolarPosition']/nacelleSelection/polarNacelle")
+    assert selection is not None and polar is not None
+    selection.append(deepcopy(polar))
+
+    invalid_file = tmp_path / "multipleNacelleAlternatives.xml"
+    tree.write(str(invalid_file))
+    with pytest.raises(tixi3wrapper.Tixi3Exception):
+        validate(invalid_file, SCHEMA)
+
+
+def test_nacelle_selection_rejects_empty_choice(tmp_path: Path) -> None:
+    tree = etree.parse(str(EXAMPLES / "nacelleVariants.xml"))
+    selection = tree.find(".//engine[@uID='referenceMultiPosition']/nacelleSelection")
+    assert selection is not None
+    for child in list(selection):
+        selection.remove(child)
+
+    invalid_file = tmp_path / "emptyNacelleSelection.xml"
+    tree.write(str(invalid_file))
+    with pytest.raises(tixi3wrapper.Tixi3Exception):
+        validate(invalid_file, SCHEMA)
 
 
 def test_toolspecific_example_validates_with_its_tool_schema() -> None:

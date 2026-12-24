@@ -1,0 +1,598 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<cpacs xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../schema/cpacs_schema.xsd">
+    <header>
+        <name>Nacelle variant examples</name>
+        <version>1.0.0</version>
+        <versionInfos>
+            <versionInfo version="1.0.0">
+                <creator>LucasKugler</creator>
+                <timestamp>2026-12-24T00:00:00</timestamp>
+                <description>Per-engine nacelle variants and position-specific geometry</description>
+                <cpacsVersion>3.6.0-dev</cpacsVersion>
+            </versionInfo>
+        </versionInfos>
+    </header>
+    <vehicles>
+        <engines>
+            <engine uID="variantEngine">
+                <name>Engine with reusable nacelle variants</name>
+                <nacelles>
+                    <nacelle uID="standardMulti">
+                        <name>standardMulti</name>
+                        <multiSectionNacelle>
+                            <multiSegmentShapes>
+                                <multiSegmentShape>
+                                    <sections>
+                                        <section uID="standardBody_sec1">
+                                            <name>standardBody_sec1</name>
+                                            <transformation />
+                                            <elements>
+                                                <element uID="standardBody_sec1_element">
+                                                    <name>standardBody_sec1_element</name>
+                                                    <profileUID>Circle</profileUID>
+                                                    <transformation>
+                                                        <scaling>
+                                                            <x>1</x>
+                                                            <y>0.3</y>
+                                                            <z>0.3</z>
+                                                        </scaling>
+                                                    </transformation>
+                                                </element>
+                                            </elements>
+                                        </section>
+                                        <section uID="standardBody_sec2">
+                                            <name>standardBody_sec2</name>
+                                            <transformation />
+                                            <elements>
+                                                <element uID="standardBody_sec2_element">
+                                                    <name>standardBody_sec2_element</name>
+                                                    <profileUID>Circle</profileUID>
+                                                    <transformation>
+                                                        <scaling>
+                                                            <x>1</x>
+                                                            <y>0.24</y>
+                                                            <z>0.24</z>
+                                                        </scaling>
+                                                    </transformation>
+                                                </element>
+                                            </elements>
+                                        </section>
+                                    </sections>
+                                    <positionings>
+                                        <positioning uID="standardBody_pos1">
+                                            <name>standardBody_pos1</name>
+                                            <length>0.0</length>
+                                            <sweepAngle>90</sweepAngle>
+                                            <dihedralAngle>0</dihedralAngle>
+                                            <toSectionUID>standardBody_sec1</toSectionUID>
+                                        </positioning>
+                                        <positioning uID="standardBody_pos2">
+                                            <name>standardBody_pos2</name>
+                                            <length>1.0</length>
+                                            <sweepAngle>90</sweepAngle>
+                                            <dihedralAngle>0</dihedralAngle>
+                                            <fromSectionUID>standardBody_sec1</fromSectionUID>
+                                            <toSectionUID>standardBody_sec2</toSectionUID>
+                                        </positioning>
+                                    </positionings>
+                                    <segments>
+                                        <segment uID="standardBody_segment">
+                                            <name>standardBody_segment</name>
+                                            <fromElementUID>standardBody_sec1_element</fromElementUID>
+                                            <toElementUID>standardBody_sec2_element</toElementUID>
+                                        </segment>
+                                    </segments>
+                                </multiSegmentShape>
+                                <multiSegmentShape>
+                                    <sections>
+                                        <section uID="standardSpinner_sec1">
+                                            <name>standardSpinner_sec1</name>
+                                            <transformation>
+                                                <translation>
+                                                    <x>-0.5</x>
+                                                    <y>0</y>
+                                                    <z>0</z>
+                                                </translation>
+                                            </transformation>
+                                            <elements>
+                                                <element uID="standardSpinner_sec1_element">
+                                                    <name>standardSpinner_sec1_element</name>
+                                                    <profileUID>Circle</profileUID>
+                                                    <transformation>
+                                                        <scaling>
+                                                            <x>1</x>
+                                                            <y>0.1</y>
+                                                            <z>0.1</z>
+                                                        </scaling>
+                                                    </transformation>
+                                                </element>
+                                            </elements>
+                                        </section>
+                                        <section uID="standardSpinner_sec2">
+                                            <name>standardSpinner_sec2</name>
+                                            <transformation>
+                                                <translation>
+                                                    <x>0.0</x>
+                                                    <y>0</y>
+                                                    <z>0</z>
+                                                </translation>
+                                            </transformation>
+                                            <elements>
+                                                <element uID="standardSpinner_sec2_element">
+                                                    <name>standardSpinner_sec2_element</name>
+                                                    <profileUID>Circle</profileUID>
+                                                    <transformation>
+                                                        <scaling>
+                                                            <x>1</x>
+                                                            <y>0.08</y>
+                                                            <z>0.08</z>
+                                                        </scaling>
+                                                    </transformation>
+                                                </element>
+                                            </elements>
+                                        </section>
+                                    </sections>
+                                    <segments>
+                                        <segment uID="standardSpinner_segment">
+                                            <name>standardSpinner_segment</name>
+                                            <fromElementUID>standardSpinner_sec1_element</fromElementUID>
+                                            <toElementUID>standardSpinner_sec2_element</toElementUID>
+                                        </segment>
+                                    </segments>
+                                </multiSegmentShape>
+                            </multiSegmentShapes>
+                        </multiSectionNacelle>
+                    </nacelle>
+                    <nacelle uID="alternatePolar">
+                        <name>alternatePolar</name>
+                        <polarNacelle>
+                            <fanCowl uID="alternatePolarGeometry_fanCowl">
+                                <sections>
+                                    <section uID="alternatePolarGeometry_section">
+                                        <name>alternatePolarGeometry_section</name>
+                                        <transformation />
+                                        <profileUID>variantNacelleProfile</profileUID>
+                                    </section>
+                                </sections>
+                                <rotationCurve uID="alternatePolarGeometry_rotationCurve">
+                                    <referenceSectionUID>alternatePolarGeometry_section</referenceSectionUID>
+                                    <curveProfileUID>variantRotationProfile</curveProfileUID>
+                                    <startZeta>-0.5</startZeta>
+                                    <endZeta>-0.2</endZeta>
+                                    <startZetaBlending>-0.6</startZetaBlending>
+                                    <endZetaBlending>-0.1</endZetaBlending>
+                                </rotationCurve>
+                            </fanCowl>
+                        </polarNacelle>
+                    </nacelle>
+                </nacelles>
+                <defaultNacelle>
+                    <nacelleUID>standardMulti</nacelleUID>
+                </defaultNacelle>
+            </engine>
+            <engine uID="inlinePolarEngine">
+                <name>Engine with inline polar default</name>
+                <defaultNacelle>
+                    <polarNacelle>
+                        <fanCowl uID="enginePolarDefault_fanCowl">
+                            <sections>
+                                <section uID="enginePolarDefault_section">
+                                    <name>enginePolarDefault_section</name>
+                                    <transformation />
+                                    <profileUID>variantNacelleProfile</profileUID>
+                                </section>
+                            </sections>
+                            <rotationCurve uID="enginePolarDefault_rotationCurve">
+                                <referenceSectionUID>enginePolarDefault_section</referenceSectionUID>
+                                <curveProfileUID>variantRotationProfile</curveProfileUID>
+                                <startZeta>-0.5</startZeta>
+                                <endZeta>-0.2</endZeta>
+                                <startZetaBlending>-0.6</startZetaBlending>
+                                <endZetaBlending>-0.1</endZetaBlending>
+                            </rotationCurve>
+                        </fanCowl>
+                    </polarNacelle>
+                </defaultNacelle>
+            </engine>
+            <engine uID="inlineMultiEngine">
+                <name>Engine with inline multi-section default</name>
+                <defaultNacelle>
+                    <multiSectionNacelle>
+                        <multiSegmentShapes>
+                            <multiSegmentShape>
+                                <sections>
+                                    <section uID="engineMultiDefault_sec1">
+                                        <name>engineMultiDefault_sec1</name>
+                                        <transformation>
+                                            <translation>
+                                                <x>0.0</x>
+                                                <y>0</y>
+                                                <z>0</z>
+                                            </translation>
+                                        </transformation>
+                                        <elements>
+                                            <element uID="engineMultiDefault_sec1_element">
+                                                <name>engineMultiDefault_sec1_element</name>
+                                                <profileUID>Circle</profileUID>
+                                                <transformation>
+                                                    <scaling>
+                                                        <x>1</x>
+                                                        <y>0.25</y>
+                                                        <z>0.25</z>
+                                                    </scaling>
+                                                </transformation>
+                                            </element>
+                                        </elements>
+                                    </section>
+                                    <section uID="engineMultiDefault_sec2">
+                                        <name>engineMultiDefault_sec2</name>
+                                        <transformation>
+                                            <translation>
+                                                <x>1.2</x>
+                                                <y>0</y>
+                                                <z>0</z>
+                                            </translation>
+                                        </transformation>
+                                        <elements>
+                                            <element uID="engineMultiDefault_sec2_element">
+                                                <name>engineMultiDefault_sec2_element</name>
+                                                <profileUID>Circle</profileUID>
+                                                <transformation>
+                                                    <scaling>
+                                                        <x>1</x>
+                                                        <y>0.2</y>
+                                                        <z>0.2</z>
+                                                    </scaling>
+                                                </transformation>
+                                            </element>
+                                        </elements>
+                                    </section>
+                                </sections>
+                                <segments>
+                                    <segment uID="engineMultiDefault_segment">
+                                        <name>engineMultiDefault_segment</name>
+                                        <fromElementUID>engineMultiDefault_sec1_element</fromElementUID>
+                                        <toElementUID>engineMultiDefault_sec2_element</toElementUID>
+                                    </segment>
+                                </segments>
+                            </multiSegmentShape>
+                        </multiSegmentShapes>
+                    </multiSectionNacelle>
+                </defaultNacelle>
+            </engine>
+            <engine uID="directPolarEngine">
+                <name>Engine with direct polar nacelle</name>
+                <nacelle uID="directPolar_nacelle">
+                    <fanCowl uID="directPolar_fanCowl">
+                        <sections>
+                            <section uID="directPolar_section">
+                                <name>directPolar_section</name>
+                                <transformation />
+                                <profileUID>variantNacelleProfile</profileUID>
+                            </section>
+                        </sections>
+                        <rotationCurve uID="directPolar_rotationCurve">
+                            <referenceSectionUID>directPolar_section</referenceSectionUID>
+                            <curveProfileUID>variantRotationProfile</curveProfileUID>
+                            <startZeta>-0.5</startZeta>
+                            <endZeta>-0.2</endZeta>
+                            <startZetaBlending>-0.6</startZetaBlending>
+                            <endZetaBlending>-0.1</endZetaBlending>
+                        </rotationCurve>
+                    </fanCowl>
+                </nacelle>
+            </engine>
+        </engines>
+        <aircraft>
+            <model uID="variantAircraft">
+                <name>Nacelle variant aircraft</name>
+                <fuselages>
+                    <fuselage uID="parentFuselage">
+                        <name>Parent fuselage</name>
+                        <transformation />
+                        <sections>
+                            <section uID="parent_sec1">
+                                <name>parent_sec1</name>
+                                <transformation>
+                                    <translation>
+                                        <x>0.0</x>
+                                        <y>0</y>
+                                        <z>0</z>
+                                    </translation>
+                                </transformation>
+                                <elements>
+                                    <element uID="parent_sec1_element">
+                                        <name>parent_sec1_element</name>
+                                        <profileUID>Circle</profileUID>
+                                        <transformation>
+                                            <scaling>
+                                                <x>1</x>
+                                                <y>1.0</y>
+                                                <z>1.0</z>
+                                            </scaling>
+                                        </transformation>
+                                    </element>
+                                </elements>
+                            </section>
+                            <section uID="parent_sec2">
+                                <name>parent_sec2</name>
+                                <transformation>
+                                    <translation>
+                                        <x>5.0</x>
+                                        <y>0</y>
+                                        <z>0</z>
+                                    </translation>
+                                </transformation>
+                                <elements>
+                                    <element uID="parent_sec2_element">
+                                        <name>parent_sec2_element</name>
+                                        <profileUID>Circle</profileUID>
+                                        <transformation>
+                                            <scaling>
+                                                <x>1</x>
+                                                <y>1.0</y>
+                                                <z>1.0</z>
+                                            </scaling>
+                                        </transformation>
+                                    </element>
+                                </elements>
+                            </section>
+                        </sections>
+                        <segments>
+                            <segment uID="parent_segment">
+                                <name>parent_segment</name>
+                                <fromElementUID>parent_sec1_element</fromElementUID>
+                                <toElementUID>parent_sec2_element</toElementUID>
+                            </segment>
+                        </segments>
+                    </fuselage>
+                </fuselages>
+                <engines>
+                    <engine uID="referenceMultiPosition" symmetry="x-z-plane">
+                        <name>referenceMultiPosition</name>
+                        <engineUID>variantEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                        <nacelleSelection>
+                            <nacelleUID>standardMulti</nacelleUID>
+                        </nacelleSelection>
+                    </engine>
+                    <engine uID="referencePolarPosition">
+                        <name>referencePolarPosition</name>
+                        <engineUID>variantEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                        <nacelleSelection>
+                            <nacelleUID>alternatePolar</nacelleUID>
+                        </nacelleSelection>
+                    </engine>
+                    <engine uID="inlinePolarPosition">
+                        <name>inlinePolarPosition</name>
+                        <engineUID>variantEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                        <nacelleSelection>
+                            <polarNacelle>
+                                <fanCowl uID="positionPolarInline_fanCowl">
+                                    <sections>
+                                        <section uID="positionPolarInline_section">
+                                            <name>positionPolarInline_section</name>
+                                            <transformation />
+                                            <profileUID>variantNacelleProfile</profileUID>
+                                        </section>
+                                    </sections>
+                                    <rotationCurve uID="positionPolarInline_rotationCurve">
+                                        <referenceSectionUID>positionPolarInline_section</referenceSectionUID>
+                                        <curveProfileUID>variantRotationProfile</curveProfileUID>
+                                        <startZeta>-0.5</startZeta>
+                                        <endZeta>-0.2</endZeta>
+                                        <startZetaBlending>-0.6</startZetaBlending>
+                                        <endZetaBlending>-0.1</endZetaBlending>
+                                    </rotationCurve>
+                                </fanCowl>
+                            </polarNacelle>
+                        </nacelleSelection>
+                    </engine>
+                    <engine uID="inlineMultiPosition">
+                        <name>inlineMultiPosition</name>
+                        <engineUID>variantEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                        <nacelleSelection>
+                            <multiSectionNacelle>
+                                <multiSegmentShapes>
+                                    <multiSegmentShape>
+                                        <sections>
+                                            <section uID="positionMultiBody_sec1">
+                                                <name>positionMultiBody_sec1</name>
+                                                <transformation />
+                                                <elements>
+                                                    <element uID="positionMultiBody_sec1_element">
+                                                        <name>positionMultiBody_sec1_element</name>
+                                                        <profileUID>Circle</profileUID>
+                                                        <transformation>
+                                                            <scaling>
+                                                                <x>1</x>
+                                                                <y>0.35</y>
+                                                                <z>0.35</z>
+                                                            </scaling>
+                                                        </transformation>
+                                                    </element>
+                                                </elements>
+                                            </section>
+                                            <section uID="positionMultiBody_sec2">
+                                                <name>positionMultiBody_sec2</name>
+                                                <transformation />
+                                                <elements>
+                                                    <element uID="positionMultiBody_sec2_element">
+                                                        <name>positionMultiBody_sec2_element</name>
+                                                        <profileUID>Circle</profileUID>
+                                                        <transformation>
+                                                            <scaling>
+                                                                <x>1</x>
+                                                                <y>0.28</y>
+                                                                <z>0.28</z>
+                                                            </scaling>
+                                                        </transformation>
+                                                    </element>
+                                                </elements>
+                                            </section>
+                                        </sections>
+                                        <positionings>
+                                            <positioning uID="positionMultiBody_pos1">
+                                                <name>positionMultiBody_pos1</name>
+                                                <length>0.0</length>
+                                                <sweepAngle>90</sweepAngle>
+                                                <dihedralAngle>0</dihedralAngle>
+                                                <toSectionUID>positionMultiBody_sec1</toSectionUID>
+                                            </positioning>
+                                            <positioning uID="positionMultiBody_pos2">
+                                                <name>positionMultiBody_pos2</name>
+                                                <length>0.8</length>
+                                                <sweepAngle>90</sweepAngle>
+                                                <dihedralAngle>0</dihedralAngle>
+                                                <fromSectionUID>positionMultiBody_sec1</fromSectionUID>
+                                                <toSectionUID>positionMultiBody_sec2</toSectionUID>
+                                            </positioning>
+                                        </positionings>
+                                        <segments>
+                                            <segment uID="positionMultiBody_segment">
+                                                <name>positionMultiBody_segment</name>
+                                                <fromElementUID>positionMultiBody_sec1_element</fromElementUID>
+                                                <toElementUID>positionMultiBody_sec2_element</toElementUID>
+                                            </segment>
+                                        </segments>
+                                    </multiSegmentShape>
+                                    <multiSegmentShape>
+                                        <sections>
+                                            <section uID="positionMultiSpinner_sec1">
+                                                <name>positionMultiSpinner_sec1</name>
+                                                <transformation>
+                                                    <translation>
+                                                        <x>-0.4</x>
+                                                        <y>0</y>
+                                                        <z>0</z>
+                                                    </translation>
+                                                </transformation>
+                                                <elements>
+                                                    <element uID="positionMultiSpinner_sec1_element">
+                                                        <name>positionMultiSpinner_sec1_element</name>
+                                                        <profileUID>Circle</profileUID>
+                                                        <transformation>
+                                                            <scaling>
+                                                                <x>1</x>
+                                                                <y>0.12</y>
+                                                                <z>0.12</z>
+                                                            </scaling>
+                                                        </transformation>
+                                                    </element>
+                                                </elements>
+                                            </section>
+                                            <section uID="positionMultiSpinner_sec2">
+                                                <name>positionMultiSpinner_sec2</name>
+                                                <transformation>
+                                                    <translation>
+                                                        <x>0.0</x>
+                                                        <y>0</y>
+                                                        <z>0</z>
+                                                    </translation>
+                                                </transformation>
+                                                <elements>
+                                                    <element uID="positionMultiSpinner_sec2_element">
+                                                        <name>positionMultiSpinner_sec2_element</name>
+                                                        <profileUID>Circle</profileUID>
+                                                        <transformation>
+                                                            <scaling>
+                                                                <x>1</x>
+                                                                <y>0.096</y>
+                                                                <z>0.096</z>
+                                                            </scaling>
+                                                        </transformation>
+                                                    </element>
+                                                </elements>
+                                            </section>
+                                        </sections>
+                                        <segments>
+                                            <segment uID="positionMultiSpinner_segment">
+                                                <name>positionMultiSpinner_segment</name>
+                                                <fromElementUID>positionMultiSpinner_sec1_element</fromElementUID>
+                                                <toElementUID>positionMultiSpinner_sec2_element</toElementUID>
+                                            </segment>
+                                        </segments>
+                                    </multiSegmentShape>
+                                </multiSegmentShapes>
+                            </multiSectionNacelle>
+                        </nacelleSelection>
+                    </engine>
+                    <engine uID="inheritVariantPosition">
+                        <name>inheritVariantPosition</name>
+                        <engineUID>variantEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                    </engine>
+                    <engine uID="inheritPolarPosition">
+                        <name>inheritPolarPosition</name>
+                        <engineUID>inlinePolarEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                    </engine>
+                    <engine uID="inheritMultiPosition">
+                        <name>inheritMultiPosition</name>
+                        <engineUID>inlineMultiEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                    </engine>
+                    <engine uID="inheritDirectPosition">
+                        <name>inheritDirectPosition</name>
+                        <engineUID>directPolarEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                    </engine>
+                    <engine uID="referenceDirectPosition">
+                        <name>referenceDirectPosition</name>
+                        <engineUID>directPolarEngine</engineUID>
+                        <parentUID>parentFuselage</parentUID>
+                        <transformation />
+                        <nacelleSelection>
+                            <nacelleUID>directPolar_nacelle</nacelleUID>
+                        </nacelleSelection>
+                    </engine>
+                </engines>
+            </model>
+        </aircraft>
+        <profiles>
+            <fuselageProfiles>
+                <fuselageProfile uID="Circle">
+                    <name>Circle</name>
+                    <standardProfile>
+                        <superEllipse>
+                            <mUpper>2</mUpper>
+                            <nUpper>2</nUpper>
+                            <mLower>2</mLower>
+                            <nLower>2</nLower>
+                            <lowerHeightFraction>0.5</lowerHeightFraction>
+                        </superEllipse>
+                    </standardProfile>
+                </fuselageProfile>
+            </fuselageProfiles>
+            <nacelleProfiles>
+                <nacelleProfile uID="variantNacelleProfile">
+                    <name>Variant nacelle profile</name>
+                    <pointList>
+                        <x>1;0.916784203;0.830747532;0.74471086;0.648801128;0.579689704;0.485190409;0.418899859;0.401974612;0.352609309;0.318758815;0.277856135;0.220028209;0.136812412;0.087447109;0.026798307;0.002820874;0.016925247;0.059238364;0.170662906;0.308885755;0.423131171;0.575458392;0.724964739;0.891396333;1</x>
+                        <y>0.002820874;0.00975569;0.009634341;0.001050368;-0.001905781;-0.00623457;-0.006367856;-0.009282229;-0.013537412;-0.015017476;-0.012244346;-0.010891599;-0.00674185;-0.006859221;-0.013981034;-0.019708324;-0.002816896;0.028232617;0.049448855;0.083456506;0.107628894;0.117663091;0.11223619;0.087059189;0.037928627;0.002820874</y>
+                    </pointList>
+                </nacelleProfile>
+            </nacelleProfiles>
+            <curveProfiles>
+                <curveProfile uID="variantRotationProfile">
+                    <name>Variant rotation profile</name>
+                    <pointList>
+                        <x>0;0.5;1</x>
+                        <y>-0.1;-0.2;-0.05</y>
+                    </pointList>
+                </curveProfile>
+            </curveProfiles>
+        </profiles>
+    </vehicles>
+</cpacs>
